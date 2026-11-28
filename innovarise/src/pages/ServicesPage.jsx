@@ -132,7 +132,7 @@ const ServicesPage = () => {
                   className="rounded-3xl border border-slate-200 p-7 transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
                 >
                   <div className="inline-flex rounded-2xl bg-blue-50 p-4 text-blue-600">
-                    <Icon size={26} />
+                    <Icon size={35} />
                   </div>
 
                   <h3 className="mt-6 text-lg font-bold text-slate-900">
