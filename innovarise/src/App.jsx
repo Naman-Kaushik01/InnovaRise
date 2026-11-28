@@ -1,5 +1,6 @@
 
 import { Routes, Route, Link } from "react-router-dom";
+import TechnologyPage from "./pages/TechnologyPage";
 
 // Common Components
 import Navbar from "./components/Navbar";
@@ -22,7 +23,7 @@ import AIEngineering from "./pages/services/AIEngineering";
 import AppDevelopment from "./pages/services/AppDevelopment";
 
 // Temporary Pages
-import Technology from "./sections/Technology";
+// import Technology from "./sections/Technology";
 import Industries from "./sections/Industries";
 import Careers from "./sections/Careers";
 import ContactCTA from "./sections/ContactCTA";
@@ -119,7 +120,7 @@ export default function App() {
           {/* TEMPORARY MAIN PAGES */}
           <Route
             path="/technology"
-            element={<Technology />}
+            element={<TechnologyPage />}
           />
 
           <Route
