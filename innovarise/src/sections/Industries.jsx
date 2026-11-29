@@ -1,149 +1,123 @@
 
 import { Link } from "react-router-dom";
-
-import {
-  Monitor,
-  Landmark,
-  HeartPulse,
-  Factory,
-  ShoppingCart,
-  RadioTower,
-  GraduationCap,
-  Truck,
-  ArrowUpRight,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import SectionHeading from "../components/SectionHeading";
-
-const industries = [
-  {
-    icon: Monitor,
-    title: "Information Technology",
-    description: "Technology talent and digital solutions.",
-  },
-  {
-    icon: Landmark,
-    title: "Banking & Financial Services",
-    description: "Financial technology and workforce expertise.",
-  },
-  {
-    icon: HeartPulse,
-    title: "Healthcare",
-    description: "Technology-enabled healthcare solutions.",
-  },
-  {
-    icon: Factory,
-    title: "Manufacturing",
-    description: "Industrial technology and skilled professionals.",
-  },
-  {
-    icon: ShoppingCart,
-    title: "Retail & E-commerce",
-    description: "Digital commerce and customer-focused expertise.",
-  },
-  {
-    icon: RadioTower,
-    title: "Telecommunications",
-    description: "Connectivity and technology capabilities.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Education",
-    description: "Technology and talent for modern learning.",
-  },
-  {
-    icon: Truck,
-    title: "Logistics & Supply Chain",
-    description: "Digital operations and workforce solutions.",
-  },
-];
+import industries from "../data/industries";
 
 const Industries = () => {
   return (
     <section
       id="industries"
-      className="bg-white py-24 lg:py-28"
+      className="relative overflow-hidden bg-white py-24 lg:py-28"
     >
+
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-        <div className="grid items-center gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+        {/* SECTION HEADING */}
 
-          {/* Left Content */}
-          <div>
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
 
-            <SectionHeading
-              eyebrow="Industries We Serve"
-              title={
-                <>
-                  Industry Expertise.
-                  <span className="block text-blue-600">
-                    Solutions Without Boundaries.
-                  </span>
-                </>
-              }
-              description="Every industry has unique challenges, technology requirements, and workforce needs. We help organizations connect with the right expertise to achieve their business objectives."
+          <SectionHeading
+            eyebrow="Industries We Serve"
+            title={
+              <>
+                Diverse Industries.
+                <span className="block text-blue-600">
+                  One Trusted Partner.
+                </span>
+              </>
+            }
+            description="We bring together technology expertise and specialized talent to support the evolving requirements of businesses across diverse industries."
+          />
+
+          <Link
+            to="/industries"
+            className="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-blue-600 transition hover:text-blue-800"
+          >
+            Explore All Industries
+
+            <ArrowUpRight
+              size={18}
+              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
             />
 
-            <p className="mt-6 text-base leading-8 text-slate-600">
-              Our flexible approach allows us to understand
-              industry-specific requirements and align our
-              technology and talent solutions accordingly.
-            </p>
+          </Link>
 
-            <Link
-              to="/industries"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
-            >
-              Explore Industries
-              <ArrowUpRight size={18} />
-            </Link>
+        </div>
 
-          </div>
+        {/* INDUSTRY CARDS */}
 
-          {/* Industry Cards */}
-          <div className="grid gap-4 sm:grid-cols-2">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
-            {industries.map((industry) => {
-              const Icon = industry.icon;
+          {industries.map((industry) => {
 
-              return (
-                <Link
-                  key={industry.title}
-                  to="/industries"
-                  className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:bg-blue-50/50 hover:shadow-lg"
-                >
+            const Icon = industry.icon;
 
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
-                    <Icon size={24} />
-                  </div>
+            return (
+              <Link
+                key={industry.id}
+                to={`/industries#${industry.id}`}
+                className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-slate-200 bg-slate-50 p-7 transition-all duration-300 hover:-translate-y-2 hover:border-blue-200 hover:bg-white hover:shadow-xl"
+              >
 
-                  <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between">
 
-                    <h3 className="text-sm font-bold leading-6 text-slate-900">
-                      {industry.title}
-                    </h3>
+                  <div className="inline-flex rounded-2xl bg-blue-100/70 p-4 text-blue-600 transition group-hover:bg-blue-600 group-hover:text-white">
 
-                    <p className="mt-1 text-xs leading-5 text-slate-500">
-                      {industry.description}
-                    </p>
+                    <Icon
+                      size={28}
+                      strokeWidth={1.8}
+                    />
 
                   </div>
 
-                  <ChevronRight
-                    size={17}
-                    className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-blue-600"
+                  <ArrowUpRight
+                    size={21}
+                    className="text-slate-400 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-blue-600"
                   />
 
-                </Link>
-              );
-            })}
+                </div>
 
-          </div>
+                <h3 className="mt-7 text-xl font-bold tracking-tight text-slate-950 transition group-hover:text-blue-600">
+                  {industry.title}
+                </h3>
+
+                <p className="mt-4 flex-1 text-sm leading-7 text-slate-600">
+                  {industry.description}
+                </p>
+
+                <div className="mt-6 h-px bg-slate-200" />
+
+                <span className="mt-5 text-sm font-bold text-blue-600">
+                  Explore Industry
+                </span>
+
+                <div className="absolute bottom-0 left-0 h-1 w-0 bg-blue-600 transition-all duration-500 group-hover:w-full" />
+
+              </Link>
+            );
+
+          })}
+
+        </div>
+
+        {/* BOTTOM CTA */}
+
+        <div className="mt-12 text-center">
+
+          <Link
+            to="/industries"
+            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
+          >
+            Discover Our Industry Solutions
+            <ArrowUpRight size={18} />
+          </Link>
 
         </div>
 
       </div>
+
     </section>
   );
 };
