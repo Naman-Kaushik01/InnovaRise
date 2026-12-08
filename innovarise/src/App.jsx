@@ -2,6 +2,7 @@
 import { Routes, Route, Link } from "react-router-dom";
 import TechnologyPage from "./pages/TechnologyPage";
 import IndustriesPage from "./pages/IndustriesPage";
+import CareersPage from "./pages/CareersPage";
 
 // Common Components
 import Navbar from "./components/Navbar";
@@ -26,7 +27,7 @@ import AppDevelopment from "./pages/services/AppDevelopment";
 // Temporary Pages
 // import Technology from "./sections/Technology";
 // import Industries from "./sections/Industries";
-import Careers from "./sections/Careers";
+// import Careers from "./sections/Careers";
 import ContactCTA from "./sections/ContactCTA";
 
 const ComingSoon = () => {
@@ -132,7 +133,7 @@ export default function App() {
           {/* TEMPORARY MAIN PAGES */}
           <Route
             path="/careers"
-            element={<Careers />}
+            element={<CareersPage />}
           />
 
           <Route
