@@ -1,107 +1,141 @@
 
 import { Link } from "react-router-dom";
-import services from "../data/services";
 
 import {
   ArrowUpRight,
   ArrowRight,
-  Handshake,
   CheckCircle2,
+  MessageSquare,
 } from "lucide-react";
 
-const benefits = services.map((service) => service.title);
+import services from "../data/services";
 
 const ContactCTA = () => {
   return (
     <section
       id="contact"
-      className="bg-slate-50 py-16 lg:py-24"
+      className="bg-white py-24 lg:py-28"
     >
+
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-        <div className="relative isolate overflow-hidden rounded-[36px] bg-gradient-to-br from-blue-600 via-blue-700 to-[#123d9c] px-8 py-14 text-white sm:px-12 lg:px-16 lg:py-20">
+        <div className="relative isolate overflow-hidden rounded-[36px] bg-[#07152f] p-8 text-white sm:p-12 lg:p-16">
 
-          {/* Decorative Background */}
-          <div className="pointer-events-none absolute -right-24 -top-32 -z-10 h-96 w-96 rounded-full border-[55px] border-white/10" />
+          {/* BACKGROUND EFFECTS */}
 
-          <div className="pointer-events-none absolute -bottom-48 right-1/4 -z-10 h-96 w-96 rounded-full bg-cyan-400/20 blur-[100px]" />
+          <div className="pointer-events-none absolute -right-32 -top-32 -z-10 h-[500px] w-[500px] rounded-full bg-blue-600/30 blur-[110px]" />
 
-          <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_0.7fr]">
+          <div className="pointer-events-none absolute -bottom-32 -left-32 -z-10 h-[400px] w-[400px] rounded-full bg-cyan-500/10 blur-[100px]" />
 
-            {/* Left Content */}
+          <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+
+            {/* LEFT CONTENT */}
+
             <div>
 
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-blue-100">
-                <Handshake size={16} />
-                Let's Move Forward Together
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-500/10 px-4 py-2 text-xs font-bold uppercase tracking-widest text-blue-300">
+
+                <MessageSquare size={15} />
+
+                Let's Connect
+
               </div>
 
-              <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-[52px]">
-                Let's Build Your
-                <span className="block text-blue-200">
-                  Next Success Story.
+              <h2 className="mt-7 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+
+                Ready to Transform
+
+                <span className="mt-2 block text-blue-300">
+                  Your Business?
                 </span>
+
               </h2>
 
-              <p className="mt-6 max-w-xl text-base leading-8 text-blue-100 sm:text-lg">
-                Whether you need skilled IT professionals,
-                strategic recruitment support, or technology
-                consulting expertise, InnovaRise Technology
-                is ready to understand your requirements.
+              <p className="mt-6 max-w-xl text-base leading-8 text-slate-300">
+
+                Whether you need skilled professionals,
+                innovative software solutions, or strategic
+                technology guidance, InnovaRise Technology
+                is here to help you move forward.
+
               </p>
 
-              <div className="mt-9 flex flex-col gap-4 sm:flex-row">
+              <div className="mt-9 flex flex-wrap gap-4">
 
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-bold text-blue-700 shadow-xl transition hover:-translate-y-1 hover:bg-blue-50"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-500"
                 >
-                  Get in Touch
+
+                  Contact Our Team
+
                   <ArrowUpRight size={18} />
+
                 </Link>
 
                 <Link
                   to="/services"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-white/15"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
                 >
-                  Explore Our Services
+
+                  Explore Services
+
                   <ArrowRight size={18} />
+
                 </Link>
 
               </div>
 
             </div>
 
-            {/* Right Content */}
-            <div className="rounded-[26px] border border-white/15 bg-white/10 p-7 backdrop-blur-md">
+            {/* RIGHT CONTENT */}
+
+            <div className="rounded-[28px] border border-white/10 bg-white/5 p-6 backdrop-blur-sm sm:p-8">
 
               <h3 className="text-xl font-bold">
-                How Can We Help You?
+                Let's Discuss Your Requirements
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-blue-100">
-                Find the right solution for your business needs.
+              <p className="mt-3 text-sm leading-7 text-slate-400">
+
+                Explore our comprehensive range of
+                technology and workforce solutions.
+
               </p>
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-7 grid gap-3 sm:grid-cols-2">
 
-                {benefits.map((benefit) => (
-                  <div
-                    key={benefit}
-                    className="flex items-center gap-3"
+                {services.map((service) => (
+                  <Link
+                    key={service.path}
+                    to={service.path}
+                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5 transition hover:border-blue-400/40 hover:bg-white/10"
                   >
+
                     <CheckCircle2
-                      size={21}
-                      className="shrink-0 text-blue-200"
+                      size={18}
+                      className="shrink-0 text-blue-300"
                     />
 
-                    <span className="text-sm font-semibold text-white">
-                      {benefit}
+                    <span className="text-xs font-medium leading-5 text-slate-200">
+                      {service.title}
                     </span>
-                  </div>
+
+                  </Link>
                 ))}
 
               </div>
+
+              <Link
+                to="/contact#enquiry"
+                className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 text-sm font-bold text-[#07152f] transition hover:bg-blue-50"
+              >
+
+                Start a Conversation
+
+                <ArrowUpRight size={18} />
+
+              </Link>
 
             </div>
 
@@ -110,6 +144,7 @@ const ContactCTA = () => {
         </div>
 
       </div>
+
     </section>
   );
 };
