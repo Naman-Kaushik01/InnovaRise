@@ -4,6 +4,8 @@ import TechnologyPage from "./pages/TechnologyPage";
 import IndustriesPage from "./pages/IndustriesPage";
 import CareersPage from "./pages/CareersPage";
 import ContactPage from "./pages/ContactPage";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsPage from "./pages/TermsPage";
 
 // Common Components
 import Navbar from "./components/Navbar";
@@ -141,14 +143,16 @@ export default function App() {
           element={<ContactPage />} />
 
           {/* LEGAL PAGES */}
+          {/* LEGAL PAGES */}
+
           <Route
             path="/privacy-policy"
-            element={<ComingSoon />}
+            element={<PrivacyPolicy />}
           />
 
           <Route
             path="/terms"
-            element={<ComingSoon />}
+            element={<TermsPage />}
           />
 
           {/* FALLBACK */}
