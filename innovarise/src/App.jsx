@@ -1,11 +1,12 @@
 
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import TechnologyPage from "./pages/TechnologyPage";
 import IndustriesPage from "./pages/IndustriesPage";
 import CareersPage from "./pages/CareersPage";
 import ContactPage from "./pages/ContactPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsPage from "./pages/TermsPage";
+import NotFound from "./pages/NotFound";
 
 // Common Components
 import Navbar from "./components/Navbar";
@@ -156,9 +157,11 @@ export default function App() {
           />
 
           {/* FALLBACK */}
+          {/* 404 ERROR PAGE */}
+
           <Route
             path="*"
-            element={<ComingSoon />}
+            element={<NotFound />}
           />
 
         </Routes>
