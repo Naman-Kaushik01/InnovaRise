@@ -10,14 +10,9 @@ import {
   ArrowUpRight,
   ArrowRight,
   Send,
-  CheckCircle2,
   MessageSquare,
   Building2,
   Globe,
-  Linkedin,
-  Instagram,
-  Facebook,
-  Twitter,
   Plus,
   Minus,
   BriefcaseBusiness,
@@ -122,27 +117,27 @@ const ContactPage = () => {
   ];
 
   const socialLinks = [
-    {
-      icon: Linkedin,
-      name: "LinkedIn",
-      url: company.socialLinks.linkedin,
-    },
-    {
-      icon: Instagram,
-      name: "Instagram",
-      url: company.socialLinks.instagram,
-    },
-    {
-      icon: Facebook,
-      name: "Facebook",
-      url: company.socialLinks.facebook,
-    },
-    {
-      icon: Twitter,
-      name: "Twitter",
-      url: company.socialLinks.twitter,
-    },
-  ].filter((social) => social.url);
+  {
+    icon: Globe,
+    name: "LinkedIn",
+    url: company.socialLinks?.linkedin,
+  },
+  {
+    icon: Globe,
+    name: "Instagram",
+    url: company.socialLinks?.instagram,
+  },
+  {
+    icon: Globe,
+    name: "Facebook",
+    url: company.socialLinks?.facebook,
+  },
+  {
+    icon: Globe,
+    name: "Twitter",
+    url: company.socialLinks?.twitter,
+  },
+].filter((social) => social.url);
 
   // FORM INPUT HANDLER
 
