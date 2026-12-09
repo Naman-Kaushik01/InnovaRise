@@ -9,8 +9,8 @@ const Hero = () => {
     >
       {/* Background effects */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-40 right-0 h-[550px] w-[550px] rounded-full bg-blue-600/20 blur-[130px]" />
-        <div className="absolute -bottom-40 left-[25%] h-[450px] w-[450px] rounded-full bg-cyan-500/10 blur-[120px]" />
+        <div className="absolute -top-40 right-0 h-[300px] w-[300px] rounded-full bg-blue-600/20 blur-[70px] lg:h-[550px] lg:w-[550px] lg:blur-[130px]" />
+        <div className="absolute -bottom-40 left-[25%] h-[250px] w-[250px] rounded-full bg-cyan-500/10 blur-[60px] lg:h-[450px] lg:w-[450px] lg:blur-[120px]" />
         <div
           className="absolute inset-0 opacity-[0.035]"
           style={{
@@ -97,7 +97,7 @@ const Hero = () => {
 
             {/* Animated network */}
             <div className="relative my-10 flex h-[260px] items-center justify-center">
-              <div className="absolute h-56 w-56 animate-[spin_35s_linear_infinite] rounded-full border border-dashed border-blue-300/25" />
+             <div className="absolute h-56 w-56 rounded-full border border-dashed border-blue-300/25 lg:motion-safe:animate-[spin_35s_linear_infinite]" />
               <div className="absolute h-40 w-40 rounded-full border border-cyan-300/20" />
               <div className="absolute h-28 w-28 rounded-full bg-blue-500/20 blur-xl" />
 
@@ -156,7 +156,7 @@ const Hero = () => {
           </div>
 
           {/* Floating badge */}
-          <div className="absolute -bottom-12 -left-6 hidden animate-[bounce_5s_ease-in-out_infinite] items-center gap-3 rounded-2xl bg-white p-4 text-slate-900 shadow-2xl sm:flex">
+          <div className="absolute -bottom-12 -left-6 hidden items-center gap-3 rounded-2xl bg-white p-4 text-slate-900 shadow-2xl sm:flex lg:motion-safe:animate-[bounce_5s_ease-in-out_infinite]">
             <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
               <CheckCircle2 size={22} />
             </div>
