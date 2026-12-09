@@ -1,7 +1,10 @@
 const company = {
-  name: "InnovaRise Technology",
+  name: "InnovaRise Technologies",
 
   tagline: "People. Technology. Possibilities.",
+
+  website: "https://innovarisetech.com",
+  ogImage: "/og-image.png",
 
   email: "allen@innovarisetech.com",
 

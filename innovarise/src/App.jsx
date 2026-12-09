@@ -7,6 +7,7 @@ import ContactPage from "./pages/ContactPage";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsPage from "./pages/TermsPage";
 import NotFound from "./pages/NotFound";
+import SEO from "./components/SEO";
 
 // Common Components
 import Navbar from "./components/Navbar";
@@ -28,11 +29,6 @@ import HealthcareStaffing from "./pages/services/HealthcareStaffing";
 import AIEngineering from "./pages/services/AIEngineering";
 import AppDevelopment from "./pages/services/AppDevelopment";
 
-// Temporary Pages
-// import Technology from "./sections/Technology";
-// import Industries from "./sections/Industries";
-// import Careers from "./sections/Careers";
-//import ContactCTA from "./sections/ContactCTA";
 
 const ComingSoon = () => {
   return (
@@ -61,6 +57,8 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col bg-white font-sans antialiased">
 
+      <SEO />
+      
       <ScrollToTop />
 
       <Navbar />
