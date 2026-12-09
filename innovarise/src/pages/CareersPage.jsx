@@ -1,6 +1,8 @@
 
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import ExternalFormCTA from "../components/ExternalFormCTA";
+import company from "../data/company";
 
 import {
   ArrowUpRight,
@@ -15,11 +17,8 @@ import {
   Lightbulb,
   Globe,
   HeartHandshake,
-  UploadCloud,
-  FileText,
   X,
   CheckCircle2,
-  Send,
 } from "lucide-react";
 
 import PageHero from "../components/PageHero";
@@ -93,35 +92,12 @@ const hiringProcess = [
   },
 ];
 
-const initialForm = {
-  fullName: "",
-  email: "",
-  phone: "",
-  location: "",
-  experience: "",
-  position: "",
-  linkedin: "",
-  message: "",
-  consent: false,
-};
-
 const CareersPage = () => {
   const [activeCategory, setActiveCategory] =
     useState("All Roles");
 
   const [searchQuery, setSearchQuery] = useState("");
 
-  const [formData, setFormData] = useState(initialForm);
-
-  const [resume, setResume] = useState(null);
-
-  const [status, setStatus] = useState({
-    type: "",
-    message: "",
-  });
-
-  const fileInputRef = useRef(null);
-  const applicationRef = useRef(null);
   const jobsRef = useRef(null);
 
   // FILTER JOB OPENINGS
@@ -147,144 +123,17 @@ const CareersPage = () => {
     return matchesCategory && matchesSearch;
   });
 
-  // HANDLE FORM INPUTS
-
-  const handleChange = (event) => {
-    const { name, value, type, checked } =
-      event.target;
-
-    setFormData((previous) => ({
-      ...previous,
-      [name]: type === "checkbox" ? checked : value,
-    }));
-
-    setStatus({ type: "", message: "" });
-  };
-
-  // HANDLE RESUME UPLOAD
-
-  const handleResumeChange = (event) => {
-    const file = event.target.files?.[0];
-
-    if (!file) return;
-
-    const allowedExtensions = [
-      "pdf",
-      "doc",
-      "docx",
-    ];
-
-    const extension = file.name
-      .split(".")
-      .pop()
-      .toLowerCase();
-
-    if (!allowedExtensions.includes(extension)) {
-      setResume(null);
-      event.target.value = "";
-
-      setStatus({
-        type: "error",
-        message:
-          "Please select a PDF, DOC, or DOCX file.",
+  const applyForJob = () => {
+    const formUrl = company.forms?.careerApplication;
+    if (formUrl) {
+      window.open(formUrl, "_blank", "noopener,noreferrer");
+    } else {
+      document.getElementById("apply")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
       });
-
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      setResume(null);
-      event.target.value = "";
-
-      setStatus({
-        type: "error",
-        message:
-          "Your resume must be smaller than 5 MB.",
-      });
-
-      return;
-    }
-
-    setResume(file);
-    setStatus({ type: "", message: "" });
-  };
-
-  const removeResume = () => {
-    setResume(null);
-
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
     }
   };
-
-  // APPLY FOR A SPECIFIC JOB
-
-  const applyForJob = (jobTitle) => {
-    setFormData((previous) => ({
-      ...previous,
-      position: jobTitle,
-    }));
-
-    setStatus({ type: "", message: "" });
-
-    applicationRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  };
-
-  // FORM SUBMISSION
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    if (!resume) {
-      setStatus({
-        type: "error",
-        message:
-          "Please select your resume before continuing.",
-      });
-
-      return;
-    }
-
-    if (!formData.consent) {
-      setStatus({
-        type: "error",
-        message:
-          "Please confirm your consent before continuing.",
-      });
-
-      return;
-    }
-
-    // Prepare data for future backend integration
-
-    const applicationData = new FormData();
-
-    Object.entries(formData).forEach(
-      ([key, value]) => {
-        applicationData.append(key, String(value));
-      }
-    );
-
-    applicationData.append("resume", resume);
-
-    // Backend integration will be added later.
-    // No personal information is transmitted yet.
-
-    setStatus({
-      type: "info",
-      message:
-        "Your application details are ready. Online submission is not yet available, so your application has not been sent.",
-    });
-  };
-
-  const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100";
-
-  const labelClass =
-    "mb-2 block text-sm font-semibold text-slate-700";
 
   return (
     <>
@@ -619,7 +468,7 @@ const CareersPage = () => {
 
                   <button
                     type="button"
-                    onClick={() => applyForJob(job.title)}
+                    onClick={() => applyForJob()}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-700"
                   >
                     Apply Now
@@ -658,7 +507,7 @@ const CareersPage = () => {
                 type="button"
                 onClick={() => {
                   if (jobs.length === 0) {
-                    applyForJob("General Application");
+                    applyForJob();
                   } else {
                     setSearchQuery("");
                     setActiveCategory("All Roles");
@@ -735,458 +584,24 @@ const CareersPage = () => {
 
       </section>
 
-      {/* APPLICATION FORM */}
-
-      <section
+      {/* GOOGLE FORM APPLICATION */}
+      <ExternalFormCTA
         id="apply"
-        ref={applicationRef}
-        className="scroll-mt-24 bg-slate-50 py-24 lg:py-28"
-      >
-
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
-          <div className="grid items-start gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-
-            {/* LEFT CONTENT */}
-
-            <div>
-
-              <SectionHeading
-                eyebrow="Join Our Talent Network"
-                title={
-                  <>
-                    Take the Next Step
-                    <span className="block text-blue-600">
-                      in Your Career.
-                    </span>
-                  </>
-                }
-                description="Share your professional background, skills, and career interests with us."
-              />
-
-              <p className="mt-6 text-base leading-8 text-slate-600">
-                Whether you are a fresher, an experienced
-                professional, or exploring a new career
-                direction, we welcome your interest in
-                future opportunities.
-              </p>
-
-              <div className="mt-8 space-y-4">
-
-                {[
-                  "Software Development",
-                  "Artificial Intelligence & Data",
-                  "Healthcare Opportunities",
-                  "IT Staffing & Recruitment",
-                  "Business Operations",
-                  "Internships & Graduate Opportunities",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4"
-                  >
-
-                    <CheckCircle2
-                      size={20}
-                      className="shrink-0 text-blue-600"
-                    />
-
-                    <span className="text-sm font-semibold text-slate-700">
-                      {item}
-                    </span>
-
-                  </div>
-                ))}
-
-              </div>
-
-            </div>
-
-            {/* APPLICATION FORM CARD */}
-
-            <div className="rounded-[30px] border border-slate-200 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-10">
-
-              <h3 className="text-2xl font-bold text-slate-950">
-                Career Application
-              </h3>
-
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                Complete the form below and attach
-                your latest resume.
-              </p>
-
-              <div className="mt-5 rounded-xl bg-amber-50 p-4 text-sm leading-6 text-amber-800">
-                Online submission is not yet enabled.
-                This form is currently a preview.
-              </div>
-
-              <form
-                onSubmit={handleSubmit}
-                className="mt-8 space-y-6"
-              >
-
-                <div className="grid gap-5 sm:grid-cols-2">
-
-                  {/* FULL NAME */}
-
-                  <div>
-                    <label
-                      htmlFor="fullName"
-                      className={labelClass}
-                    >
-                      Full Name *
-                    </label>
-
-                    <input
-                      id="fullName"
-                      type="text"
-                      name="fullName"
-                      autoComplete="name"
-                      required
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      placeholder="Enter your full name"
-                      className={inputClass}
-                    />
-                  </div>
-
-                  {/* EMAIL */}
-
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className={labelClass}
-                    >
-                      Email Address *
-                    </label>
-
-                    <input
-                      id="email"
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="you@example.com"
-                      className={inputClass}
-                    />
-                  </div>
-
-                  {/* PHONE */}
-
-                  <div>
-                    <label
-                      htmlFor="phone"
-                      className={labelClass}
-                    >
-                      Phone Number *
-                    </label>
-
-                    <input
-                      id="phone"
-                      type="tel"
-                      name="phone"
-                      autoComplete="tel"
-                      required
-                      value={formData.phone}
-                      onChange={handleChange}
-                      placeholder="+91 XXXXX XXXXX"
-                      className={inputClass}
-                    />
-                  </div>
-
-                  {/* LOCATION */}
-
-                  <div>
-                    <label
-                      htmlFor="location"
-                      className={labelClass}
-                    >
-                      Current Location *
-                    </label>
-
-                    <input
-                      id="location"
-                      type="text"
-                      name="location"
-                      required
-                      value={formData.location}
-                      onChange={handleChange}
-                      placeholder="City, Country"
-                      className={inputClass}
-                    />
-                  </div>
-
-                  {/* EXPERIENCE */}
-
-                  <div>
-                    <label
-                      htmlFor="experience"
-                      className={labelClass}
-                    >
-                      Work Experience *
-                    </label>
-
-                    <select
-                      id="experience"
-                      name="experience"
-                      required
-                      value={formData.experience}
-                      onChange={handleChange}
-                      className={inputClass}
-                    >
-                      <option value="">
-                        Select experience
-                      </option>
-
-                      <option>Fresher</option>
-                      <option>Less than 1 Year</option>
-                      <option>1-3 Years</option>
-                      <option>3-5 Years</option>
-                      <option>5-10 Years</option>
-                      <option>10+ Years</option>
-
-                    </select>
-                  </div>
-
-                  {/* POSITION */}
-
-                  <div>
-                    <label
-                      htmlFor="position"
-                      className={labelClass}
-                    >
-                      Area of Interest *
-                    </label>
-
-                    <select
-                      id="position"
-                      name="position"
-                      required
-                      value={formData.position}
-                      onChange={handleChange}
-                      className={inputClass}
-                    >
-
-                      <option value="">
-                        Select area of interest
-                      </option>
-
-                      {[
-                        ...new Set([
-                          "Software Development",
-                          "AI Engineering",
-                          "App Development",
-                          "Cloud & DevOps",
-                          "Healthcare Staffing",
-                          "IT Staffing",
-                          "Talent Acquisition",
-                          "Technology Consulting",
-                          "Business Operations",
-                          "Internship",
-                          "General Application",
-                          ...jobs.map((job) => job.title),
-                        ]),
-                      ].map((position) => (
-                        <option
-                          key={position}
-                          value={position}
-                        >
-                          {position}
-                        </option>
-                      ))}
-
-                    </select>
-                  </div>
-
-                </div>
-
-                {/* LINKEDIN PROFILE */}
-
-                <div>
-                  <label
-                    htmlFor="linkedin"
-                    className={labelClass}
-                  >
-                    LinkedIn Profile (Optional)
-                  </label>
-
-                  <input
-                    id="linkedin"
-                    type="url"
-                    name="linkedin"
-                    value={formData.linkedin}
-                    onChange={handleChange}
-                    placeholder="https://linkedin.com/in/your-profile"
-                    className={inputClass}
-                  />
-                </div>
-
-                {/* ADDITIONAL MESSAGE */}
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className={labelClass}
-                  >
-                    Tell Us About Yourself (Optional)
-                  </label>
-
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    maxLength={2000}
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Share your skills, experience, and career goals..."
-                    className={`${inputClass} resize-y`}
-                  />
-                </div>
-
-                {/* RESUME UPLOAD */}
-
-                <div>
-
-                  <label
-                    htmlFor="resume"
-                    className={labelClass}
-                  >
-                    Upload Resume *
-                  </label>
-
-                  <input
-                    id="resume"
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".pdf,.doc,.docx"
-                    onChange={handleResumeChange}
-                    className="hidden"
-                  />
-
-                  {!resume ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        fileInputRef.current?.click()
-                      }
-                      className="flex w-full cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-9 text-center transition hover:border-blue-400 hover:bg-blue-50"
-                    >
-
-                      <UploadCloud
-                        size={36}
-                        className="text-blue-600"
-                      />
-
-                      <span className="mt-4 text-sm font-bold text-slate-800">
-                        Click to upload your resume
-                      </span>
-
-                      <span className="mt-2 text-xs text-slate-500">
-                        PDF, DOC or DOCX (Maximum 5 MB)
-                      </span>
-
-                    </button>
-                  ) : (
-                    <div className="flex items-center gap-4 rounded-2xl border border-blue-200 bg-blue-50 p-4">
-
-                      <FileText
-                        size={28}
-                        className="shrink-0 text-blue-600"
-                      />
-
-                      <div className="min-w-0 flex-1">
-
-                        <p className="truncate text-sm font-bold text-slate-800">
-                          {resume.name}
-                        </p>
-
-                        <p className="mt-1 text-xs text-slate-500">
-                          {(resume.size / 1024).toFixed(1)} KB
-                        </p>
-
-                      </div>
-
-                      <button
-                        type="button"
-                        aria-label="Remove resume"
-                        onClick={removeResume}
-                        className="rounded-full p-2 text-slate-500 transition hover:bg-white hover:text-red-600"
-                      >
-                        <X size={20} />
-                      </button>
-
-                    </div>
-                  )}
-
-                </div>
-
-                {/* CONSENT */}
-
-                <label className="flex cursor-pointer items-start gap-3">
-
-                  <input
-                    type="checkbox"
-                    name="consent"
-                    required
-                    checked={formData.consent}
-                    onChange={handleChange}
-                    className="mt-1 h-4 w-4 shrink-0 accent-blue-600"
-                  />
-
-                  <span className="text-xs leading-6 text-slate-600">
-                    I consent to the processing of my
-                    application information for recruitment
-                    purposes in accordance with the{" "}
-                    <Link
-                      to="/privacy-policy"
-                      className="font-semibold text-blue-600 hover:underline"
-                    >
-                      Privacy Policy
-                    </Link>.
-                  </span>
-
-                </label>
-
-                {/* FORM STATUS */}
-
-                {status.message && (
-                  <div
-                    role="status"
-                    className={`rounded-xl border p-4 text-sm leading-6 ${
-                      status.type === "error"
-                        ? "border-red-200 bg-red-50 text-red-700"
-                        : "border-blue-200 bg-blue-50 text-blue-700"
-                    }`}
-                  >
-                    {status.message}
-                  </div>
-                )}
-
-                {/* SUBMIT BUTTON */}
-
-                <button
-                  type="submit"
-                  className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-4 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700"
-                >
-                  Preview Application
-                  <Send size={18} />
-                </button>
-
-                <p className="text-center text-xs leading-6 text-slate-400">
-                  Fields marked with * are required.
-                </p>
-
-              </form>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
+        eyebrow="Career Application"
+        title="Ready to Take the"
+        highlight="Next Step in Your Career?"
+        description="Share your professional background, skills, and career interests through our online career application form."
+        buttonText="Apply Now"
+        formUrl={company.forms?.careerApplication}
+        icon={BriefcaseBusiness}
+        features={[
+          "Personal and contact information",
+          "Educational qualifications",
+          "Professional experience and technical skills",
+          "Preferred job role",
+          "Updated resume in PDF format",
+        ]}
+      />
 
       {/* BOTTOM CTA */}
 
