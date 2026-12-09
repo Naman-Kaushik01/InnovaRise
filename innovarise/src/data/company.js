@@ -1,12 +1,11 @@
-
 const company = {
   name: "InnovaRise Technology",
 
   tagline: "People. Technology. Possibilities.",
 
-  email: "",
+  email: "allen@innovarisetech.com",
 
-  recruitmentEmail: "",
+  recruitmentEmail: "allen@innovarisetech.com",
 
   phone: "",
 
@@ -15,6 +14,11 @@ const company = {
   businessHours: "",
 
   googleMapsUrl: "",
+
+  forms: {
+    careerApplication: "",
+    clientRequirement: "",
+  },
 
   socialLinks: {
     linkedin: "",
