@@ -1,7 +1,7 @@
 import {
-  Users,
+  UsersRound,
   Target,
-  Lightbulb,
+  MonitorCog,
   Network,
   Code2,
   HeartPulse,
@@ -11,85 +11,186 @@ import {
 
 export const services = [
   {
-    number: "01",
+    id: "01",
     title: "IT Staffing",
-    description:
-      "Access highly skilled IT professionals with the right technical expertise to meet your evolving business requirements.",
+    slug: "it-staffing",
+    icon: UsersRound,
+    category: "Talent Solutions",
+
     shortDescription:
       "Connect with skilled IT professionals.",
-    icon: Users,
+
+    description:
+      "Connect with skilled technology professionals who align with your business requirements, technical needs, and organizational goals.",
+
+    features: [
+      "Contract Staffing",
+      "Permanent IT Staffing",
+      "Technical Talent Sourcing",
+      "Dedicated IT Professionals",
+    ],
+
     path: "/services/it-staffing",
   },
+
   {
-    number: "02",
+    id: "02",
     title: "Talent Acquisition",
-    description:
-      "Identify, attract, and recruit exceptional professionals through strategic and customized recruitment solutions.",
+    slug: "talent-acquisition",
+    icon: Target,
+    category: "Talent Solutions",
+
     shortDescription:
       "Find the right talent for your business.",
-    icon: Target,
+
+    description:
+      "Build exceptional teams through strategic recruitment and talent acquisition services focused on quality and long-term success.",
+
+    features: [
+      "Strategic Recruitment",
+      "Talent Identification",
+      "Candidate Screening",
+      "Permanent Recruitment",
+    ],
+
     path: "/services/talent-acquisition",
   },
+
   {
-    number: "03",
+    id: "03",
     title: "Technology Consulting",
-    description:
-      "Transform your business with expert technology guidance, innovative strategies, and practical digital solutions.",
+    slug: "technology-consulting",
+    icon: MonitorCog,
+    category: "Technology Solutions",
+
     shortDescription:
       "Transform your business through technology.",
-    icon: Lightbulb,
+
+    description:
+      "Navigate an evolving digital landscape with customized technology strategies and solutions aligned with your business objectives.",
+
+    features: [
+      "Technology Strategy",
+      "Digital Transformation",
+      "IT Architecture Consulting",
+      "Customized IT Solutions",
+    ],
+
     path: "/services/technology-consulting",
   },
+
   {
-    number: "04",
+    id: "04",
     title: "Workforce Solutions",
-    description:
-      "Build flexible, scalable, and capable teams aligned with your business objectives and workforce requirements.",
+    slug: "workforce-solutions",
+    icon: Network,
+    category: "Talent Solutions",
+
     shortDescription:
       "Build flexible and scalable teams.",
-    icon: Network,
+
+    description:
+      "Build an adaptable workforce with flexible staffing and talent management solutions designed to support evolving business requirements.",
+
+    features: [
+      "Workforce Planning",
+      "Flexible Staffing",
+      "Team Augmentation",
+      "Scalable Workforce Solutions",
+    ],
+
     path: "/services/workforce-solutions",
   },
+
   {
-    number: "05",
+    id: "05",
     title: "Software Development",
-    description:
-      "Build secure, scalable, and customized software solutions designed to streamline operations and accelerate business growth.",
+    slug: "software-development",
+    icon: Code2,
+    category: "Technology Solutions",
+
     shortDescription:
       "Custom software and enterprise solutions.",
-    icon: Code2,
+
+    description:
+      "Design and develop secure, scalable, and reliable software solutions tailored to your unique business challenges.",
+
+    features: [
+      "Custom Software Development",
+      "Enterprise Applications",
+      "Web Application Development",
+      "API Development & Integration",
+    ],
+
     path: "/services/software-development",
   },
+
   {
-    number: "06",
+    id: "06",
     title: "Healthcare Staffing",
-    description:
-      "Connect healthcare organizations with qualified medical, clinical, and allied healthcare professionals aligned with their workforce needs.",
+    slug: "healthcare-staffing",
+    icon: HeartPulse,
+    category: "Talent Solutions",
+
     shortDescription:
       "Connect with qualified healthcare professionals.",
-    icon: HeartPulse,
+
+    description:
+      "Support healthcare organizations by connecting them with qualified professionals aligned with their workforce requirements.",
+
+    features: [
+      "Healthcare Recruitment",
+      "Clinical Talent Sourcing",
+      "Allied Healthcare Staffing",
+      "Healthcare Workforce Solutions",
+    ],
+
     path: "/services/healthcare-staffing",
   },
+
   {
-    number: "07",
+    id: "07",
     title: "AI Engineering",
-    description:
-      "Leverage artificial intelligence, machine learning, generative AI, and intelligent automation to solve complex business challenges.",
+    slug: "ai-engineering",
+    icon: BrainCircuit,
+    category: "Technology Solutions",
+
     shortDescription:
       "Build intelligent AI-powered solutions.",
-    icon: BrainCircuit,
+
+    description:
+      "Unlock the potential of artificial intelligence through intelligent applications, automation, and AI-powered business solutions.",
+
+    features: [
+      "Generative AI Solutions",
+      "Machine Learning",
+      "AI Application Development",
+      "Intelligent Automation",
+    ],
+
     path: "/services/ai-engineering",
   },
+
   {
-    number: "08",
+    id: "08",
     title: "App Development",
-    description:
-      "Create intuitive, high-performance mobile and cross-platform applications that deliver seamless digital experiences.",
+    slug: "app-development",
+    icon: Smartphone,
+    category: "Technology Solutions",
+
     shortDescription:
       "Build modern mobile applications.",
-    icon: Smartphone,
+
+    description:
+      "Create intuitive, high-performance mobile applications that deliver seamless digital experiences across devices.",
+
+    features: [
+      "Android App Development",
+      "iOS App Development",
+      "Cross-Platform Applications",
+      "Mobile UI/UX Development",
+    ],
+
     path: "/services/app-development",
   },
 ];
-
-export default services;
